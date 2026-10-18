@@ -963,7 +963,8 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 					}
 					<#else>
 					(entityType, world, reason, pos, random) ->
-							(world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER))
+						world.getBlockState(pos).is(Blocks.WATER) &&
+						world.getBlockState(pos.above()).is(Blocks.WATER)
 					</#if>
 			);
 			<#elseif data.mobSpawningType.getUnmappedValue() == "undergroundWaterCreature">
@@ -977,9 +978,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 						return <@procedureOBJToConditionCode data.spawningCondition/>;
 					}
 					<#else>
-					(entityType, world, reason, pos, random) -> {
-					    return world.getFluidState(pos.below()).is(FluidTags.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER) && pos.getY() >= (world.getSeaLevel() - 13) && pos.getY() <= world.getSeaLevel();
-                    }
+					GlowSquid::checkGlowSquidSpawnRules
 					</#if>
 			);
 			<#else>
