@@ -39,6 +39,7 @@ import org.apache.logging.log4j.Logger;
 		</#if>
 		<#if types["attributes"]??>${JavaModName}Attributes.REGISTRY.register(bus);</#if>
 		<#if w.hasElementsOfType("bannerpattern")>${JavaModName}BannerPatterns.REGISTRY.register(bus);</#if>
+		<#if w.getGElementsOfType('loottable')?filter(e -> e.hasLootModifier())?size != 0>${JavaModName}LootModifier.REGISTRY.register(bus);</#if>
 		</@javacompress>
 
 		// Start of user code block mod init

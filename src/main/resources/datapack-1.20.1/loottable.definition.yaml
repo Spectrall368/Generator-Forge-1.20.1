@@ -2,3 +2,5 @@ templates:
   - template: loottable.json.ftl
     writer: json
     name: "@RESROOT/data/@[getNamespace()]/loot_tables/@[getName()].json"
+
+field_exclusions: [lootTableToModify]
