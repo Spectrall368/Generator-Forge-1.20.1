@@ -19,24 +19,15 @@ ATTACK_KNOCKBACK:
 ATTACK_SPEED:
   - Attributes.ATTACK_SPEED
   - "minecraft:generic.attack_speed"
-BLOCK_REACH:
-  - ForgeMod.BLOCK_REACH.get()
-  - "minecraft:player.block_interaction_range"
-ENTITY_REACH:
-  - ForgeMod.ENTITY_REACH.get()
-  - "minecraft:player.entity_interaction_range"
 FLYING_SPEED:
   - Attributes.FLYING_SPEED
   - "minecraft:generic.flying_speed"
 FOLLOW_RANGE:
   - Attributes.FOLLOW_RANGE
   - "minecraft:generic.follow_range"
-ENTITY_GRAVITY:
-  - ForgeMod.ENTITY_GRAVITY.get()
-  - "minecraft:generic.gravity"
 JUMP_STRENGTH:
   - Attributes.JUMP_STRENGTH
-  - "minecraft:generic.jump_strength"
+  - "minecraft:horse.jump_strength"
 KNOCKBACK_RESISTANCE:
   - Attributes.KNOCKBACK_RESISTANCE
   - "minecraft:generic.knockback_resistance"
@@ -52,6 +43,3 @@ MOVEMENT_SPEED:
 SPAWN_REINFORCEMENTS_CHANCE:
   - Attributes.SPAWN_REINFORCEMENTS_CHANCE
   - "minecraft:zombie.spawn_reinforcements"
-STEP_HEIGHT:
-  - ForgeMod.STEP_HEIGHT_ADDITION.get()
-  - "minecraft:generic.step_height"

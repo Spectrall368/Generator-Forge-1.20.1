@@ -1,6 +1,18 @@
+BLOCK_REACH:
+  - ForgeMod.BLOCK_REACH.get()
+  - "forge:block_reach"
+ENTITY_REACH:
+  - ForgeMod.ENTITY_REACH.get()
+  - "forge:entity_reach"
+ENTITY_GRAVITY:
+  - ForgeMod.ENTITY_GRAVITY.get()
+  - "forge:entity_gravity"
 SWIM_SPEED:
   - ForgeMod.SWIM_SPEED.get()
   - "forge:swim_speed"
 NAMETAG_RENDER_DISTANCE:
   - ForgeMod.NAMETAG_DISTANCE.get()
   - "forge:nametag_distance"
+STEP_HEIGHT:
+  - ForgeMod.STEP_HEIGHT_ADDITION.get()
+  - "forge:step_height_addition"

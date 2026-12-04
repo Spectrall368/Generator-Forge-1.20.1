@@ -567,7 +567,7 @@ global_templates:
 
 fragments:
   - type: mixin
-    condition: "${types.blocks?filter(e -> e.isSign())?size != 0}"
+    condition: "${blocks?filter(e -> e.isSign())?size != 0}"
     content: [ BlockEntityTypeAccessor ]
 
 block_base_properties:
