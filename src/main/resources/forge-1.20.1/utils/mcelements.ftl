@@ -1,6 +1,6 @@
 <#function toResourceLocation string>
     <#if string?matches('"[^+]*"')>
-        <#return "new ResourceLocation(" + string?lower_case + ")">
+        <#return "new ResourceLocation(\"" + w.resolveModNamespace(string?lower_case?remove_beginning('"')?remove_ending('"')) + "\")">
     <#else>
         <#return "new ResourceLocation((" + string + ").toLowerCase(java.util.Locale.ENGLISH))">
     </#if>

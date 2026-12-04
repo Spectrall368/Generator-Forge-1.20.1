@@ -10,8 +10,8 @@ templates:
 global_templates:
   - template: elementinits/loottables.java.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameLootModifier.java"
-    condition: "${w.getGElementsOfType('loottable')?filter(e -> e.hasLootModifier())?size != 0}"
+    condition: "${loottables?filter(e -> e.hasLootModifier())?size != 0}"
   - template: loottable/global_loot_modifiers.json.ftl
     writer: json
     name: "@RESROOT/data/forge/loot_modifiers/global_loot_modifiers.json"
-    condition: "${w.getGElementsOfType('loottable')?filter(e -> e.hasLootModifier())?size != 0}"
+    condition: "${loottables?filter(e -> e.hasLootModifier())?size != 0}"

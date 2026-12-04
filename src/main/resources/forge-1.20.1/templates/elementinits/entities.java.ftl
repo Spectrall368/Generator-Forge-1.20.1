@@ -36,7 +36,7 @@
 
 package ${package}.init;
 
-<#assign specialentities = w.getGElementsOfType("specialentity")>
+<#assign specialentities = types.specialentities?has_content>
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public class ${JavaModName}Entities {
 
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ${JavaModName}.MODID);

@@ -81,14 +81,6 @@ base_templates:
   - template: elementinits/tabs.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameTabs.java"
     condition: hasItemsInTabs()
-  - template: modbase/accesstransformer.cfg.ftl
-    usercodeComment: "#"
-    writer: file
-    name: "@RESROOT/META-INF/accesstransformer.cfg"
-    condition_any:
-      - "${w.getGElementsOfType('biome')?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0}"
-      - "${w.hasElementsOfType('feature')}"
-      - "${w.hasElementsOfType('armor')}"
   - template: elementinits/javamodels.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameModels.java"
     condition_any:
@@ -97,15 +89,10 @@ base_templates:
   - template: modbase/mixin.json.ftl
     writer: json
     condition_any:
-      - "${w.getGElementsOfType('biome')?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0}"
-      - "${w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0}"
-      - "${w.getGElementsOfType('enchantment')?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+      - "${types.biomes?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0}"
+      - "${types.blocks?filter(e -> e.isSign())?size != 0}"
+      - "${types.enchantments?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
     name: "@RESROOT/@modid.mixins.json"
-  - template: elementinits/dispensebehaviors.java.ftl
-    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
-    condition_any:
-      - "${w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0}"
-      - "${w.hasElementsOfType('specialentity')}"
 
 sources_setup_tasks:
   - task: copy_models

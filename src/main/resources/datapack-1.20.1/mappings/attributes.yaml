@@ -1,0 +1,57 @@
+_default:
+  - Attributes.ARMOR
+  - "minecraft:generic.armor"
+_mcreator_map_template:
+  - "@JavaModNameAttributes.@REGISTRYNAME.get()"
+  - "@modid:@registryname"
+ARMOR:
+  - Attributes.ARMOR
+  - "minecraft:generic.armor"
+ARMOR_TOUGHNESS:
+  - Attributes.ARMOR_TOUGHNESS
+  - "minecraft:generic.armor_toughness"
+ATTACK_DAMAGE:
+  - Attributes.ATTACK_DAMAGE
+  - "minecraft:generic.attack_damage"
+ATTACK_KNOCKBACK:
+  - Attributes.ATTACK_KNOCKBACK
+  - "minecraft:generic.attack_knockback"
+ATTACK_SPEED:
+  - Attributes.ATTACK_SPEED
+  - "minecraft:generic.attack_speed"
+BLOCK_REACH:
+  - ForgeMod.BLOCK_REACH.get()
+  - "minecraft:player.block_interaction_range"
+ENTITY_REACH:
+  - ForgeMod.ENTITY_REACH.get()
+  - "minecraft:player.entity_interaction_range"
+FLYING_SPEED:
+  - Attributes.FLYING_SPEED
+  - "minecraft:generic.flying_speed"
+FOLLOW_RANGE:
+  - Attributes.FOLLOW_RANGE
+  - "minecraft:generic.follow_range"
+ENTITY_GRAVITY:
+  - ForgeMod.ENTITY_GRAVITY.get()
+  - "minecraft:generic.gravity"
+JUMP_STRENGTH:
+  - Attributes.JUMP_STRENGTH
+  - "minecraft:generic.jump_strength"
+KNOCKBACK_RESISTANCE:
+  - Attributes.KNOCKBACK_RESISTANCE
+  - "minecraft:generic.knockback_resistance"
+LUCK:
+  - Attributes.LUCK
+  - "minecraft:generic.luck"
+MAX_HEALTH:
+  - Attributes.MAX_HEALTH
+  - "minecraft:generic.max_health"
+MOVEMENT_SPEED:
+  - Attributes.MOVEMENT_SPEED
+  - "minecraft:generic.movement_speed"
+SPAWN_REINFORCEMENTS_CHANCE:
+  - Attributes.SPAWN_REINFORCEMENTS_CHANCE
+  - "minecraft:zombie.spawn_reinforcements"
+STEP_HEIGHT:
+  - ForgeMod.STEP_HEIGHT_ADDITION.get()
+  - "minecraft:generic.step_height"

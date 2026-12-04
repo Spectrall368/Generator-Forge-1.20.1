@@ -122,6 +122,13 @@ templates:
     variables: "item=boots"
     name: "@MODASSETSROOT/models/item/@registryname_boots.json"
 
+base_types:
+  - item
+
+fragments:
+  - type: accesstransformer
+    content: public net.minecraft.world.item.ArmorItem f_265987_
+
 localizationkeys:
   - key: item.@modid.@registryname_helmet
     mapto: helmetName

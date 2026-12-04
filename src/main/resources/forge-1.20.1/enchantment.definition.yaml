@@ -7,7 +7,12 @@ global_templates:
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameEnchantments.java"
   - template: enchantment/ench_component_mixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/EnchantmentHelperMixin.java"
-    condition: "${w.getGElementsOfType('enchantment')?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+    condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+
+fragments:
+  - type: mixin
+    condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+    content: [ EnchantmentHelperMixin ]
 
 localizationkeys:
   - key: enchantment.@modid.@registryname

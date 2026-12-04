@@ -52,7 +52,6 @@ Pack: PackSelectionScreen
 ReadBook: BookViewScreen
 ServerList: DirectJoinServerScreen
 Settings: OptionsSubScreen
-ShareToLan: ShareToLanScreen
 SleepInMultiplayer: InBedChatScreen
 Stats: StatsScreen
 VideoSettings: VideoSettingsScreen

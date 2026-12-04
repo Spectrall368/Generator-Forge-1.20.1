@@ -18,6 +18,11 @@ templates:
 
 unmodifiable_ai_bases: [ Bat, MagmaCube, Slime ]
 
+base_types:
+  - entity
+  - type: item
+    condition: hasSpawnEgg
+
 tags:
   - tag: ENTITIES:minecraft:raiders
     condition: "mobBehaviourType %= Raider"

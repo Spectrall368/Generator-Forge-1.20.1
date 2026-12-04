@@ -88,7 +88,7 @@ public abstract class ${name}Item extends ArmorItem {
 	public static class Helmet extends ${name}Item {
 
 		public Helmet() {
-			super(ArmorItem.Type.HELMET, new Item.Properties()<#if data.helmetImmuneToFire>.fireResistant()</#if><#if data.rarity != "COMMON">.rarity(Rarity.${data.rarity})</#if>);
+			super(ArmorItem.Type.HELMET, <@itemProperties "HELMET" data.helmetImmuneToFire/>
 		}
 
 		<@itemAttributeModifiers data.attributeModifiers?filter(e -> e.armorPieces[0]) "helmet" "ArmorItem.Type.HELMET" "EquipmentSlot.HEAD" data.damageValueHelmet/>
@@ -152,7 +152,7 @@ public abstract class ${name}Item extends ArmorItem {
 	public static class Chestplate extends ${name}Item {
 
 		public Chestplate() {
-			super(ArmorItem.Type.CHESTPLATE, new Item.Properties()<#if data.bodyImmuneToFire>.fireResistant()</#if><#if data.rarity != "COMMON">.rarity(Rarity.${data.rarity})</#if>);
+			super(ArmorItem.Type.CHESTPLATE, <@itemProperties "CHESTPLATE" data.bodyImmuneToFire/>
 		}
 
 		<@itemAttributeModifiers data.attributeModifiers?filter(e -> e.armorPieces[1]) "chestplate" "ArmorItem.Type.CHESTPLATE" "EquipmentSlot.CHEST" data.damageValueBody/>
@@ -217,7 +217,7 @@ public abstract class ${name}Item extends ArmorItem {
 	public static class Leggings extends ${name}Item {
 
 		public Leggings() {
-			super(ArmorItem.Type.LEGGINGS, new Item.Properties()<#if data.leggingsImmuneToFire>.fireResistant()</#if><#if data.rarity != "COMMON">.rarity(Rarity.${data.rarity})</#if>);
+			super(ArmorItem.Type.LEGGINGS, <@itemProperties "LEGGINGS" data.leggingsImmuneToFire/>
 		}
 
 		<@itemAttributeModifiers data.attributeModifiers?filter(e -> e.armorPieces[2]) "leggings" "ArmorItem.Type.LEGGINGS" "EquipmentSlot.LEGS" data.damageValueLeggings/>
@@ -282,7 +282,7 @@ public abstract class ${name}Item extends ArmorItem {
 	public static class Boots extends ${name}Item {
 
 		public Boots() {
-			super(ArmorItem.Type.BOOTS, new Item.Properties()<#if data.bootsImmuneToFire>.fireResistant()</#if><#if data.rarity != "COMMON">.rarity(Rarity.${data.rarity})</#if>);
+			super(ArmorItem.Type.BOOTS, <@itemProperties "BOOTS" data.bootsImmuneToFire/>
 		}
 
 		<@itemAttributeModifiers data.attributeModifiers?filter(e -> e.armorPieces[3]) "boots" "ArmorItem.Type.BOOTS" "EquipmentSlot.FEET" data.damageValueBoots/>
@@ -345,6 +345,20 @@ public abstract class ${name}Item extends ArmorItem {
 }
 </@javacompress>
 <#-- @formatter:on -->
+
+<#macro itemProperties armorPart immuneToFire>
+new Item.Properties()
+<#if immuneToFire>
+.fireResistant()
+</#if>
+<#if data.rarity != "COMMON">
+.rarity(Rarity.${data.rarity})
+</#if>
+<#if data.maxDamage == 0>
+.stacksTo(1)
+</#if>
+</#macro>
+
 <#macro itemAttributeModifiers modifiers armorPart armorType defaultEquipSlot defense>
 <#if modifiers?size != 0>
     <#assign hasToughness = data.toughness != 0>

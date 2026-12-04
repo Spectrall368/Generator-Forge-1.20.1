@@ -19,27 +19,27 @@ import org.apache.logging.log4j.Logger;
 		IEventBus bus = context.getModEventBus();
 		<@javacompress>
 		<#if w.hasSounds()>${JavaModName}Sounds.REGISTRY.register(bus);</#if>
-		<#if types["base:blocks"]??>${JavaModName}Blocks.REGISTRY.register(bus);</#if>
-		<#if types["base:blockentities"]??>${JavaModName}BlockEntities.REGISTRY.register(bus);</#if>
-		<#if types["base:items"]??>${JavaModName}Items.REGISTRY.register(bus);</#if>
-		<#if types["base:entities"]??>${JavaModName}Entities.REGISTRY.register(bus);</#if>
+		<#if types.base_blocks?has_content>${JavaModName}Blocks.REGISTRY.register(bus);</#if>
+		<#if types.base_blockentities?has_content>${JavaModName}BlockEntities.REGISTRY.register(bus);</#if>
+		<#if types.base_items?has_content>${JavaModName}Items.REGISTRY.register(bus);</#if>
+		<#if types.base_entities?has_content>${JavaModName}Entities.REGISTRY.register(bus);</#if>
 		<#if w.hasItemsInTabs()>${JavaModName}Tabs.REGISTRY.register(bus);</#if>
-		<#if types["base:features"]??>${JavaModName}Features.REGISTRY.register(bus);</#if>
-		<#if w.getElementsOfType("feature")?filter(e -> e.getMetadata("has_nbt_structure")??)?size != 0>StructureFeature.REGISTRY.register(bus);</#if>
-		<#if types["paintings"]??>${JavaModName}Paintings.REGISTRY.register(bus);</#if>
-		<#if types["potions"]??>${JavaModName}Potions.REGISTRY.register(bus);</#if>
-		<#if types["potioneffects"]??>${JavaModName}MobEffects.REGISTRY.register(bus);</#if>
-		<#if types["enchantments"]??>${JavaModName}Enchantments.REGISTRY.register(bus);</#if>
-		<#if types["guis"]??>${JavaModName}Menus.REGISTRY.register(bus);</#if>
-		<#if types["particles"]??>${JavaModName}ParticleTypes.REGISTRY.register(bus);</#if>
-		<#if types["villagerprofessions"]??>${JavaModName}VillagerProfessions.PROFESSIONS.register(bus);</#if>
-		<#if types["fluids"]??>
+		<#if types.base_features?has_content>${JavaModName}Features.REGISTRY.register(bus);</#if>
+		<#if types.features?filter(e -> e.getModElement().getMetadata("has_nbt_structure")??)?size != 0>StructureFeature.REGISTRY.register(bus);</#if>
+		<#if types.paintings?has_content>${JavaModName}Paintings.REGISTRY.register(bus);</#if>
+		<#if types.potions?has_content>${JavaModName}Potions.REGISTRY.register(bus);</#if>
+		<#if types.potioneffects?has_content>${JavaModName}MobEffects.REGISTRY.register(bus);</#if>
+		<#if types.enchantments?has_content>${JavaModName}Enchantments.REGISTRY.register(bus);</#if>
+		<#if types.guis?has_content>${JavaModName}Menus.REGISTRY.register(bus);</#if>
+		<#if types.particles?has_content>${JavaModName}ParticleTypes.REGISTRY.register(bus);</#if>
+		<#if types.villagerprofessions?has_content>${JavaModName}VillagerProfessions.PROFESSIONS.register(bus);</#if>
+		<#if types.fluids?has_content>
 			${JavaModName}Fluids.REGISTRY.register(bus);
 			${JavaModName}FluidTypes.REGISTRY.register(bus);
 		</#if>
-		<#if types["attributes"]??>${JavaModName}Attributes.REGISTRY.register(bus);</#if>
-		<#if w.hasElementsOfType("bannerpattern")>${JavaModName}BannerPatterns.REGISTRY.register(bus);</#if>
-		<#if w.getGElementsOfType('loottable')?filter(e -> e.hasLootModifier())?size != 0>${JavaModName}LootModifier.REGISTRY.register(bus);</#if>
+		<#if types.attributes?has_content>${JavaModName}Attributes.REGISTRY.register(bus);</#if>
+		<#if types.bannerpatterns?has_content>${JavaModName}BannerPatterns.REGISTRY.register(bus);</#if>
+		<#if types.loottables?filter(e -> e.hasLootModifier())?size != 0>${JavaModName}LootModifier.REGISTRY.register(bus);</#if>
 		</@javacompress>
 
 		// Start of user code block mod init

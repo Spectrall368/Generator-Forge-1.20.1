@@ -3,6 +3,11 @@ templates:
     writer: json
     name: "@MODASSETSROOT/models/item/@registryname.json"
 
+base_types:
+  - item
+  - enumextension
+  - dispensebehavior
+
 global_templates:
   - template: specialentity/boat_item.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/item/@JavaModNameBoatItem.java"
@@ -13,7 +18,6 @@ global_templates:
     condition: "${w.getGElementsOfType('specialentity')?filter(e -> e.isBoatChestVariant())?size != 0}"
   - template: specialentity/boat_renderer.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/client/renderer/@JavaModNameBoatRenderer.java"
-  # Dispense behaviors are controlled by generator.yaml
 
 tags:
   - tag: ITEMS:minecraft:boats
