@@ -182,6 +182,10 @@ public class ${name}Enchantment extends Enchantment {
 
 		<#if data.effectsxml?contains('ench_component_armor_effectiveness')>
 		public static void onArmorEffectiveness(ItemStack stack, LivingHurtEvent event) {
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0 && !event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
+				float effectiveness = 1.0f;
+				${effectCodeFor("armor")}
 			}
 		}
 		</#if>
