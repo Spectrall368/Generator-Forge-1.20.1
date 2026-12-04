@@ -8,7 +8,7 @@ templates:
     condition: hasLootModifier()
 
 global_templates:
-  - template: elementinits/loottables.java.java.ftl
+  - template: elementinits/loottables.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameLootModifier.java"
     condition: "${loottables?filter(e -> e.hasLootModifier())?size != 0}"
   - template: loottable/global_loot_modifiers.json.ftl
