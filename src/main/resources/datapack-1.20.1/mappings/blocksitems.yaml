@@ -3730,7 +3730,7 @@ Items.FISH#3:
   - "pufferfish"
 Items.COOKED_FISH:
   - Items.COOKED_COD
-  - "#forge:foods/cooked_fish"
+  - "#minecraft:fishes"
 Items.COOKED_FISH#0:
   - Items.COOKED_COD
   - "cooked_cod"
