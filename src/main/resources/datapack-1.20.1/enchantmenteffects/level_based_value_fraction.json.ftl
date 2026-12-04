@@ -1,5 +1,1 @@
-{
-  "type": "minecraft:fraction",
-  "numerator": ${input$numerator},
-  "denominator": ${input$denominator}
-}
+((${input$denominator}) == 0 ? 0.0 : (double) (${input$numerator}) / (${input$denominator}))

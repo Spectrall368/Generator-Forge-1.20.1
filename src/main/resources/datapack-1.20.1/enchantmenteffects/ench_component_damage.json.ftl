@@ -1,3 +1,1 @@
-"minecraft:damage": [
-  ${statement$conditionalEffect?remove_ending(",")}
-],
+/*#damage*/${statement$conditionalEffect?replace("getDroppedExperience()", "getAmount()")?replace("setDroppedExperience((int)", "setAmount((float)")}/*#end*/

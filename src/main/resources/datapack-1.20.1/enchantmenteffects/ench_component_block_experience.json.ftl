@@ -1,1 +1,1 @@
-${statement$conditionalEffect?replace("getDroppedExperience", "getExpToDrop")?replace("setDroppedExperience", "setExpToDrop")}
+/*#block*/${statement$conditionalEffect?replace("getDroppedExperience", "getExpToDrop")?replace("setDroppedExperience", "setExpToDrop")}/*#end*/

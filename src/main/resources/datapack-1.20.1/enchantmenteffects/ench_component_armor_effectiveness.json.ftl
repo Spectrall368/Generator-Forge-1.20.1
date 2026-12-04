@@ -1,3 +1,1 @@
-"minecraft:armor_effectiveness": [
-  ${statement$conditionalEffect?remove_ending(",")}
-],
+/*#armor*/${statement$conditionalEffect?replace("event.getDroppedExperience()", "effectiveness")?replace("event.setDroppedExperience((int)", "effectiveness = ((float)")}/*#end*/

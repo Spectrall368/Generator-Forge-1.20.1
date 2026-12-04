@@ -1,3 +1,1 @@
-"minecraft:knockback": [
-  ${statement$conditionalEffect?remove_ending(",")}
-],
+/*#knockback*/${statement$conditionalEffect?replace("getDroppedExperience()", "getStrength()")?replace("setDroppedExperience((int)", "setStrength((float)")}/*#end*/

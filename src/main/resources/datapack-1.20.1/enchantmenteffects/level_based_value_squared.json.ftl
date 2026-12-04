@@ -1,4 +1,1 @@
-{
-  "type": "minecraft:levels_squared",
-  "added": ${field$added}
-}
+(Mth.square(level) + ${field$added})

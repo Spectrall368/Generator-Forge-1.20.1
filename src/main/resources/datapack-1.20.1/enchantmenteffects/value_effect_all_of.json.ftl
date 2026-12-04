@@ -1,6 +1,1 @@
-{
-  "type": "minecraft:all_of",
-  "effects": [
-    <#list input_list$effect as effect>${effect}<#sep>,</#list>
-  ]
-}
+<#assign allOfResult = "event.getDroppedExperience()"><#list input_list$effect as effect><#assign allOfResult = effect?trim?replace("event.getDroppedExperience()", "(" + allOfResult + ")")></#list>${allOfResult}

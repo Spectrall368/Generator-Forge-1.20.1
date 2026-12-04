@@ -38,7 +38,12 @@ package ${package}.init;
 
 <#assign livingEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_mob_experience'))>
 <#assign blockEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_block_experience'))>
-<#assign hasEffects = livingEffects?size != 0 || blockEffects?size != 0>
+<#assign damageEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_damage'))>
+<#assign armorEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_armor_effectiveness'))>
+<#assign knockbackEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_knockback'))>
+<#assign attributeEffects = enchantments?filter(e -> e.effectsxml?contains('ench_component_attributes'))>
+<#assign hurtEffects = damageEffects?size != 0 || armorEffects?size != 0>
+<#assign hasEffects = livingEffects?size != 0 || blockEffects?size != 0 || hurtEffects || knockbackEffects?size != 0 || attributeEffects?size != 0>
 
 public class ${JavaModName}Enchantments {
 
@@ -73,6 +78,45 @@ public class ${JavaModName}Enchantments {
 			</#list>
 		}
 		</#if>
+
+       <#if hurtEffects>
+       @SubscribeEvent public static void onLivingHurt(LivingHurtEvent event) {
+          if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
+          ItemStack stack = attacker.getMainHandItem();
+
+          <#list damageEffects as ench>
+          ${ench.getModElement().getName()}Enchantment.onDamage(stack, event);
+          </#list>
+          <#list armorEffects as ench>
+          ${ench.getModElement().getName()}Enchantment.onArmorEffectiveness(stack, event);
+          </#list>
+       }
+       </#if>
+
+       <#if knockbackEffects?size != 0>
+       @SubscribeEvent public static void onKnockback(LivingKnockBackEvent event) {
+          LivingEntity attacker = event.getEntity().getLastHurtByMob();
+
+          if (attacker == null) return;
+          ItemStack stack = attacker.getMainHandItem();
+
+          <#list knockbackEffects as ench>
+          ${ench.getModElement().getName()}Enchantment.onKnockback(stack, event);
+          </#list>
+       }
+       </#if>
+
+       <#if attributeEffects?size != 0>
+       @SubscribeEvent public static void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
+          ItemStack stack = event.getItemStack();
+
+          if (event.getSlotType() != Mob.getEquipmentSlotForItem(stack)) return;
+
+          <#list attributeEffects as ench>
+          ${ench.getModElement().getName()}Enchantment.onItemAttributeModifiers(stack, event);
+          </#list>
+       }
+       </#if>
     }
     </#if>
 }

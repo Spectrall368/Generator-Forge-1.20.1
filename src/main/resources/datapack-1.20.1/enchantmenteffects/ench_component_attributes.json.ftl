@@ -1,3 +1,1 @@
-"minecraft:attributes": [
-  ${statement$attribute_modifiers?remove_ending(",")}
-],
+/*#attributes*/${statement$attribute_modifiers}/*#end*/

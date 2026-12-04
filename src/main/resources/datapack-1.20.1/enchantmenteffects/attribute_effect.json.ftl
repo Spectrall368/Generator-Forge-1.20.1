@@ -1,6 +1,2 @@
-{
-  "attribute": "${generator.map(field$attribute, "attributes", 1)}",
-  "amount": ${input$amount},
-  "operation": "${field$operation}",
-  "id": "${modid}:enchantment.${registryname}_${cbi}"
-},
+<#assign attributeOperation = field$operation?replace("add_value", "ADDITION")?replace("add_multiplied_base", "MULTIPLY_BASE")?replace("add_multiplied_total", "MULTIPLY_TOTAL")>
+event.addModifier(${generator.map(field$attribute, "attributes")}, new AttributeModifier(UUID.fromString("${modid}:enchantment.${registryname}_${cbi}"), "${registryname}_${cbi}", ${input$amount}, AttributeModifier.Operation.${attributeOperation}));

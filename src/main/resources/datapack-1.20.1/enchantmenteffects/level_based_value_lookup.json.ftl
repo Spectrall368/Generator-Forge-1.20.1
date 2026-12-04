@@ -1,7 +1,1 @@
-{
-  "type": "minecraft:lookup",
-  "values": [
-    <#list field_list$value as value>${value}<#sep>,</#list>
-  ],
-  "fallback": ${input$fallback}
-}
+(level <= ${field_list$value?size} ? new double[]{<#list field_list$value as value>${value}<#sep>, </#list>}[level - 1] : ${input$fallback})

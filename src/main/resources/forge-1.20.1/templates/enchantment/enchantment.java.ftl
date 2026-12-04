@@ -42,23 +42,13 @@
 	</#if>
 </#macro>
 
-<#assign effectStatements = effectcode?split(";")>
-<#assign mobStatements = []>
-<#assign blockStatements = []>
-
-<#list effectStatements as stmt>
-	<#assign trimmed = stmt?trim>
-	<#if trimmed?has_content>
-		<#if trimmed?contains("ExpToDrop")>
-			<#assign blockStatements = blockStatements + [trimmed]>
-		<#else>
-			<#assign mobStatements = mobStatements + [trimmed]>
-		</#if>
-	</#if>
-</#list>
-
-<#assign effectcodeMob = mobStatements?join(";") + (mobStatements?has_content)?then(";", "")>
-<#assign effectcodeBlock = blockStatements?join(";") + (blockStatements?has_content)?then(";", "")>
+<#function effectCodeFor tag>
+	<#local result = "">
+	<#list effectcode?matches("(?s)/\\*#" + tag + "\\*/(.*?)/\\*#end\\*/") as m>
+		<#local result = result + m?groups[1]>
+	</#list>
+	<#return result>
+</#function>
 
 package ${package}.enchantment;
 
@@ -147,17 +137,52 @@ public class ${name}Enchantment extends Enchantment {
     <#if effectblocks?size != 0>
 		<#if data.effectsxml?contains('ench_component_mob_experience')>
 		public static void onMobExperienceDrop(ItemStack stack, LivingExperienceDropEvent event) {
-            if (EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack) > 0) {
-                ${effectcodeMob}
-            }
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0) {
+				${effectCodeFor("mob")}
+			}
 		}
 		</#if>
 
 		<#if data.effectsxml?contains('ench_component_block_experience')>
 		public static void onBlockExperienceDrop(ItemStack stack, BlockEvent.BreakEvent event) {
-            if (EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack) > 0) {
-                ${effectcodeBlock}
-            }
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0) {
+				${effectCodeFor("block")}
+			}
+		}
+		</#if>
+
+		<#if data.effectsxml?contains('ench_component_damage')>
+		public static void onDamage(ItemStack stack, LivingHurtEvent event) {
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0) {
+				${effectCodeFor("damage")}
+			}
+		}
+		</#if>
+
+		<#if data.effectsxml?contains('ench_component_knockback')>
+		public static void onKnockback(ItemStack stack, LivingKnockBackEvent event) {
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0) {
+				${effectCodeFor("knockback")}
+			}
+		}
+		</#if>
+
+		<#if data.effectsxml?contains('ench_component_attributes')>
+		public static void onItemAttributeModifiers(ItemStack stack, ItemAttributeModifierEvent event) {
+			int level = EnchantmentHelper.getItemEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack);
+			if (level > 0) {
+				${effectCodeFor("attributes")}
+			}
+		}
+		</#if>
+
+		<#if data.effectsxml?contains('ench_component_armor_effectiveness')>
+		public static void onArmorEffectiveness(ItemStack stack, LivingHurtEvent event) {
+			}
 		}
 		</#if>
 	</#if>

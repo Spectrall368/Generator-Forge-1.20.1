@@ -1,1 +1,1 @@
-${statement$conditionalEffect}
+/*#mob*/${statement$conditionalEffect}/*#end*/
