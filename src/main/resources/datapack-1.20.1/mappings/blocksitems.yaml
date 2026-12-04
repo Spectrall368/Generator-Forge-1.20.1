@@ -4012,7 +4012,7 @@ Items.DISC_FRAGMENT_5:
   - "disc_fragment_5"
 Items.SKULL:
   - Items.SKELETON_SKULL
-  - "#minecraft:skulls"
+  - "#forge:heads"
 Items.SKULL#0:
   - Items.SKELETON_SKULL
   - "skeleton_skull"

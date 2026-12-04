@@ -48,7 +48,7 @@ import java.util.function.Supplier;
         private static final Codec<${JavaModName}LootTableModifier> CODEC = RecordCodecBuilder.create(
             builder -> codecStart(instance)
             .and(ResourceLocation.CODEC.fieldOf("table").forGetter(m -> m.table))
-            .apply(instance, ${JavaModName}LootTableModifier::new);
+            .apply(instance, ${JavaModName}LootTableModifier::new));
 
         private final ResourceLocation table;
 

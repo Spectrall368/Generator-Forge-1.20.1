@@ -1,1 +1,2 @@
-/*@ItemStack*/(${input$entity}.getCapability(ForgeCapabilities.ITEM_HANDLER, null) instanceof IItemHandlerModifiable _modHandler${cbi} ? _modHandler${cbi}.getStackInSlot(${opt.toInt(input$slotid)}).copy() : ItemStack.EMPTY)
+<@addTemplate file="utils/entity/entity_get_slot.java.ftl"/>
+/*@ItemStack*/(entityGetSlot(${input$entity}, ${opt.toInt(input$slotid)}))
