@@ -980,7 +980,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 						return <@procedureOBJToConditionCode data.spawningCondition/>;
 					}
 					<#else>
-					GlowSquid::checkGlowSquidSpawnRules
+					GlowSquid::checkGlowSquideSpawnRules
 					</#if>
 			);
 			<#else>

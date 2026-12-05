@@ -103,10 +103,11 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 						});
 				} else { <#-- might be bound to container block at pos -->
 					boundBlockEntity = this.world.getBlockEntity(pos);
+					final BlockPos pos2 = pos;
 					if (boundBlockEntity != null)
 						boundBlockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
 						<#-- Blocks explicitly bound to this GUI bind without container size check, so misconfigured inventory size fails visibly -->
-						if (this.world.getBlockState(pos).getBlock() instanceof ${JavaModName}Menus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == ${name}Menu.class) {
+						if (this.world.getBlockState(pos2).getBlock() instanceof ${JavaModName}Menus.BoundBlock boundBlock && boundBlock.getBoundMenuClass() == ${name}Menu.class) {
 							this.internal = capability;
 							this.bound = true;
 						<#-- Other containers (e.g. vanilla ones or blocks bound to other GUIs) only bind if slots of this GUI fit in the container (forum/124103) -->
