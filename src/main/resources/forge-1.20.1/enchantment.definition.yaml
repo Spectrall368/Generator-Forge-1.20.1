@@ -8,11 +8,17 @@ global_templates:
   - template: enchantment/ench_component_mixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/EnchantmentHelperMixin.java"
     condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+  - template: enchantment/ench_component_armor_effectiveness_mixin.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/mixin/LivingEntityMixin.java"
+    condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_armor_effectiveness'))?size != 0}"
 
 fragments:
   - type: mixin
     condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
     content: [ EnchantmentHelperMixin ]
+  - type: mixin
+    condition: "${enchantments?filter(e -> e.effectsxml?contains('ench_component_armor_effectiveness'))?size != 0}"
+    content: [ LivingEntityMixin ]
 
 localizationkeys:
   - key: enchantment.@modid.@registryname
