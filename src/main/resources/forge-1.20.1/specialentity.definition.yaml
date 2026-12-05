@@ -5,7 +5,7 @@ templates:
 
 base_types:
   - item
-  - enumextension
+  - entity
   - dispensebehavior
 
 global_templates:

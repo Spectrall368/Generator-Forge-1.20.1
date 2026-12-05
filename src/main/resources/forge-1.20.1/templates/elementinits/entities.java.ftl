@@ -68,7 +68,7 @@ package ${package}.init;
 		</#if>
 	</#list>
 
-	<#if specialentities?size != 0>
+	<#if specialentities?has_content>
 		<#if specialentities?filter(e -> !e.isBoatChestVariant())?size != 0>
 			public static final RegistryObject<EntityType<${JavaModName}Boat>> ${JavaModName?upper_case}_BOAT =
 				register("boat", EntityType.Builder.<${JavaModName}Boat>
