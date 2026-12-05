@@ -81,6 +81,9 @@ package ${package}.init;
 		</#if>
 	</#if>
 
+	<#list specialentities as entity>
+			public static final RegistryObject<EntityType<${JavaModName}<#if entity.isBoatChestVariant()>Chest</#if>Boat>> ${entity.getModElement().getRegistryNameUpper()} = ${JavaModName?upper_case}_<#if entity.isBoatChestVariant()>CHEST_</#if>BOAT;
+	</#list>
 	// Start of user code block custom entities
 	// End of user code block custom entities
 
