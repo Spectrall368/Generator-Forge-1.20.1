@@ -38,21 +38,19 @@
 
 package ${package}.init;
 
-import java.util.function.Supplier;
-
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public class ${JavaModName}LootModifier {
     public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> REGISTRY = DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ${JavaModName}.MODID);
-    public static final RegistryObject<Codec<${JavaModName}LootTableModifier>> LOOT_MODIFIER = REGISTRY.register("add_table", ${JavaModName}LootTableModifier.CODEC);
+    public static final RegistryObject<Codec<${JavaModName}LootTableModifier>> LOOT_MODIFIER = REGISTRY.register("add_table", () -> ${JavaModName}LootTableModifier.CODEC);
 
-    private static class ${JavaModName}LootTableModifier extends LootModifier {
+    public static class ${JavaModName}LootTableModifier extends LootModifier {
         private static final Codec<${JavaModName}LootTableModifier> CODEC = RecordCodecBuilder.create(
-            builder -> codecStart(instance)
+            instance -> codecStart(instance)
             .and(ResourceLocation.CODEC.fieldOf("table").forGetter(m -> m.table))
             .apply(instance, ${JavaModName}LootTableModifier::new));
 
         private final ResourceLocation table;
 
-        ${JavaModName}LootTableModifier(LootItemCondition[] conditions, ResourceLocation table) {
+        private ${JavaModName}LootTableModifier(LootItemCondition[] conditions, ResourceLocation table) {
             super(conditions);
             this.table = table;
         }

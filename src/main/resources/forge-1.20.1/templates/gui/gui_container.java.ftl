@@ -110,7 +110,7 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 							this.internal = capability;
 							this.bound = true;
 						<#-- Other containers (e.g. vanilla ones or blocks bound to other GUIs) only bind if slots of this GUI fit in the container (forum/124103) -->
-						} else if (baseContainerBlockEntity.getContainerSize() > ${data.getMaxSlotID()}) {
+						} else if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity && baseContainerBlockEntity.getContainerSize() > ${data.getMaxSlotID()}) {
 							this.internal = capability;
 							this.bound = true;
 						}

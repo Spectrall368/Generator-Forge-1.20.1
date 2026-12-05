@@ -1,1 +1,1 @@
-(${input$entity}.canUsePortal(true))
+(${input$entity}.canChangeDimensions())

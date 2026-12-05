@@ -91,7 +91,7 @@ package ${package}.client.renderer.item;
 		poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
 		poseStack.scale(1, 1, displayContext == ItemDisplayContext.GUI ? -1 : 1);
 		VertexConsumer vertexConsumer = ItemRenderer.getFoilBufferDirect(bufferSource, model.renderType(texture), false, itemstack.hasFoil());
-		float ageInTicks = mc.level == null ? 0 : ((mc.level.getGameTime() - start.computeIfAbsent(mc.level, Level::getGameTime)) + mc.getTimer().getGameTimeDeltaPartialTick(false));
+		float ageInTicks = mc.level == null ? 0 : ((mc.level.getGameTime() - start.computeIfAbsent(mc.level, Level::getGameTime)) + mc.getFrameTime()));
 		<#if data.hasCustomJAVAModel() && data.animations?has_content>
 		if (model instanceof AnimatedModel animatedModel)
 			animatedModel.setupItemStackAnim(itemstack, ageInTicks);

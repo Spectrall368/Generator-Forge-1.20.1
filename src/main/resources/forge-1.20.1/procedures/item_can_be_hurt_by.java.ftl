@@ -1,2 +1,2 @@
 <#include "mcitems.ftl">
-(${mappedMCItemToItemStackCode(input$item)}.canBeHurtBy(${input$damagesource}))
+(${mappedMCItemToItem(input$item)}.canBeHurtBy(${input$damagesource}))
