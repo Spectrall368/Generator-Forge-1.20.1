@@ -115,7 +115,7 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 		}
 	}
 
-	private void teleportToDimension(Entity entity, BlockPos pos, ResourceKey<Level> destinationType) {
+	private static void teleportToDimension(Entity entity, BlockPos pos, ResourceKey<Level> destinationType) {
 		entity.changeDimension(entity.getServer().getLevel(destinationType), new ${name}Teleporter(entity.getServer().getLevel(destinationType), pos));
 	}
 
